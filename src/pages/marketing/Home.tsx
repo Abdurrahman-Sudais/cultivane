@@ -30,7 +30,7 @@ import { Container, CtaBand, Photo, SectionHeading } from '@/components/marketin
 import { BatchRecordCard, ComparabilityMatrix, DeviationPreview, PhaseContextChart, ProductPreview } from '@/components/marketing/previews';
 import { cx } from '@/components/ui';
 import { useCountUp, useCycle } from '@/lib/motion';
-import { AiSection, EarlyAccessSection, FaqSection, PricingSection, RoadmapSection, SafeguardsSection, TeamSection, TechnologySection } from './HomeSections';
+import { AiSection, ContactSection, EarlyAccessSection, FaqSection, PricingSection, RoadmapSection, SafeguardsSection, TeamSection, TechnologySection } from './HomeSections';
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
@@ -96,6 +96,7 @@ export default function Home() {
       <TeamSection />
       <FaqSection />
       <EarlyAccessSection />
+      <ContactSection />
       <CtaBand />
     </>
   );

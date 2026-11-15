@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Mail, Send } from 'lucide-react';
 import { site } from '@/config/site';
 import { pricingConfig } from '@/config/pricing';
-import { emptyLead, hubspotConfig, leadPayload, validateLead, type Lead, type LeadErrors } from '@/lib/lead';
+import { COMPANY_SIZES, emptyLead, hubspotConfig, leadPayload, validateLead, type Lead, type LeadErrors } from '@/lib/lead';
 
 const USE_CASES = ['Comparing batches against matched runs', 'Investigating process deviations', 'Data-quality visibility', 'Scaling from pilot to production', 'Technical review for clients', 'Not sure yet'];
 
@@ -25,7 +25,7 @@ export function LeadForm({ initialPlan = '', compact = false }: { initialPlan?: 
   };
 
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Cultivane early access${form.company ? ` — ${form.company}` : ''}`)}&body=${encodeURIComponent(
-    `${form.message}\n\nName: ${form.name}\nCompany: ${form.company}\nRole: ${form.role}\nFermenters: ${form.fermenters}\nUse case: ${form.useCase}\nPlan: ${form.plan}`,
+    `${form.message}\n\nName: ${form.name}\nCompany: ${form.company}\nCompany size: ${form.companySize}\nRole: ${form.role}\nFermenters: ${form.fermenters}\nUse case: ${form.useCase}\nPlan: ${form.plan}`,
   )}`;
 
   const submit = async (ev: FormEvent) => {
@@ -108,6 +108,16 @@ export function LeadForm({ initialPlan = '', compact = false }: { initialPlan?: 
         <label className="label" htmlFor={`${idp}-company`}>Company *</label>
         <input className="input" autoComplete="organization" maxLength={150} value={form.company} onChange={(e) => set('company', e.target.value)} {...field('company')} />
         <Err k="company" />
+      </div>
+      <div>
+        <label className="label" htmlFor={`${idp}-companySize`}>Company size *</label>
+        <select className="input" value={form.companySize} onChange={(e) => set('companySize', e.target.value)} {...field('companySize')}>
+          <option value="">Select…</option>
+          {COMPANY_SIZES.map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+        <Err k="companySize" />
       </div>
       <div>
         <label className="label" htmlFor={`${idp}-role`}>Role</label>

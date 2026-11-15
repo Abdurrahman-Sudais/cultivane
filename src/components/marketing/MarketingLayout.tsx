@@ -104,7 +104,7 @@ function SiteFooter() {
   const cols = [
     { title: 'Platform', links: [['/product', 'Platform overview'], ['/batch-monitoring', 'Batch monitoring'], ['/process-analytics', 'Process analytics'], ['/batches', 'Live demo'], ['/pricing', 'Pricing']] },
     { title: 'Solutions', links: [['/#problem', 'Problems we solve'], ['/#who', 'Who it’s for'], ['/#compare', 'Why Cultivane'], ['/how-it-works', 'How it works'], ['/#roadmap', 'Roadmap']] },
-    { title: 'Company', links: [['/about', 'About & team'], ['/technology', 'Technology (AWS)'], ['/security', 'Security & safeguards'], ['/contact', 'Request early access'], ['/#faq', 'FAQ']] },
+    { title: 'Company', links: [['/about', 'About & team'], ['/technology', 'Technology (AWS)'], ['/security', 'Security & safeguards'], ['/contact', 'Request early access'], ['/#contact', 'Contact'], ['/#faq', 'FAQ']] },
     { title: 'Legal', links: [['/privacy', 'Privacy notice'], ['/terms', 'Terms of use']] },
   ] as const;
   return (

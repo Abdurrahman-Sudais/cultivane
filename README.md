@@ -29,7 +29,7 @@ npm run preview    # serve the production build
 
 `npm run build` produces a static site in `dist/`. Ready-made host configs are included: `public/_redirects` + `public/_headers` (Netlify / Cloudflare Pages) and `vercel.json` (Vercel) set the SPA fallback, security headers and long-lived caching for hashed assets.
 
-Optional: copy `.env.example` to `.env.local` and set the `VITE_HUBSPOT_*` variables so early-access requests reach HubSpot. Without them the form saves enquiries in the visitor's browser and offers a pre-filled email.
+Optional: copy `.env.example` to `.env.local` and set the `VITE_HUBSPOT_*` variables so early-access requests and contact messages reach HubSpot (two forms; see `docs/crm-plan.md`). The proposed AWS architecture, roles and grounding rules are in `docs/architecture.md`. Without them the form saves enquiries in the visitor's browser and offers a pre-filled email.
 
 ### Content to confirm before launch
 

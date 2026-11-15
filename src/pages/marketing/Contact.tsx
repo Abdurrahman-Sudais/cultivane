@@ -3,6 +3,8 @@ import { Mail } from 'lucide-react';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { FOUNDERS, site } from '@/config/site';
 import { LeadForm } from '@/components/marketing/LeadForm';
+import { ContactForm } from '@/components/marketing/ContactForm';
+import { ProgressCard } from './HomeSections';
 import { Container } from '@/components/marketing/primitives';
 
 export default function Contact() {
@@ -33,6 +35,16 @@ export default function Contact() {
         </div>
         <div className="card p-6 sm:p-8">
           <LeadForm initialPlan={params.get('plan') ?? ''} />
+        </div>
+      </Container>
+      <Container className="relative grid gap-12 border-t border-line py-16 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <h2 className="reveal text-2xl font-semibold text-navy-900 sm:text-3xl">Just have a question?</h2>
+          <p className="reveal mt-3 max-w-md text-navy-600">Product, pilots, integrations, security or press — send a message and a founder will reply.</p>
+          <div className="mt-6"><ProgressCard /></div>
+        </div>
+        <div className="card p-6 sm:p-8">
+          <ContactForm />
         </div>
       </Container>
     </section>

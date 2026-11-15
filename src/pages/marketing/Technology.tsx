@@ -14,6 +14,22 @@ export const PIPELINE = [
   { step: '05', title: 'Review & record', services: 'Amazon RDS for PostgreSQL · Amazon Cognito · Amazon SES', body: 'Batches, investigations, notes and the audit log live in PostgreSQL, isolated per customer. Users sign in with roles; assignees get email notifications.' },
 ];
 
+/** Services that span every stage. */
+export const ACROSS: [string, string][] = [
+  ['AWS Lambda', 'runs the processing and comparison rules.'],
+  ['Amazon CloudWatch', 'monitors ingestion lag, jobs and APIs.'],
+  ['AWS KMS', 'encrypts each customer’s data at rest.'],
+];
+
+/** Company progress, shown beside the early-access form. The last item is what comes next. */
+export const PROGRESS: [string, string, boolean?][] = [
+  ['Company founded', '2026, by Mariam Suleiman and Yusuf Abdulhamid.'],
+  ['Comparison method defined', 'Phase alignment, matched reference ranges and data-completeness checks.'],
+  ['Interactive demo', 'Batch comparison, investigations, roles and audit log on simulated data.'],
+  ['AWS reference architecture', 'Edge capture, time-series storage, deterministic analysis and grounded explanations designed.'],
+  ['First pilots', 'One fermentation line per pilot, measured against batches your team already understands.', true],
+];
+
 const SERVICES: [string, string][] = [
   ['AWS IoT SiteWise', 'Models fermenters, lines and tags; collects historian data at the plant edge.'],
   ['AWS IoT Greengrass', 'Runs the OPC UA / PI connector next to the historian with local buffering.'],
@@ -35,6 +51,7 @@ export default function Technology() {
     <>
       <PageHero eyebrow="Technology" title="How we use Amazon Web Services">
         <p>A proposed architecture for moving from this browser demo to a production service: capture data where it is produced, keep every number traceable, keep the analysis deterministic, and use AI only to explain.</p>
+        <p className="mt-3">Fermentation data is continuous and sizeable — a single campaign produces millions of sensor readings that must stay tied to batch, recipe and phase. Designing on AWS lets edge capture, time-series storage, processing and model access run as managed services, with each customer’s data isolated as they grow from one line to many sites.</p>
       </PageHero>
       <section className="py-20">
         <Container>

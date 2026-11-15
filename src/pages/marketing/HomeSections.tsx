@@ -5,9 +5,10 @@ import { FOUNDERS, site, type Person } from '@/config/site';
 import { pricingConfig } from '@/config/pricing';
 import { Container, SectionHeading } from '@/components/marketing/primitives';
 import { LeadForm } from '@/components/marketing/LeadForm';
+import { ContactForm } from '@/components/marketing/ContactForm';
 import { cx } from '@/components/ui';
 import { SAFEGUARDS } from './Security';
-import { PIPELINE } from './Technology';
+import { ACROSS, PIPELINE, PROGRESS } from './Technology';
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
@@ -110,6 +111,14 @@ export function TechnologySection() {
             </li>
           ))}
         </ol>
+        <div className="reveal mt-6 rounded-xl border border-line bg-paper p-4">
+          <p className="data text-[11px] uppercase tracking-wider text-teal-700">Across every stage</p>
+          <ul className="mt-2 grid gap-2 text-sm text-navy-700 md:grid-cols-3">
+            {ACROSS.map(([svc, role]) => (
+              <li key={svc}><strong className="font-semibold text-navy-900">{svc}</strong> {role}</li>
+            ))}
+          </ul>
+        </div>
         <p className="mt-6 text-sm text-navy-500">These services are proposed, not deployed. The demo runs in your browser on simulated data.</p>
         <Link to="/technology" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-forest-700 hover:underline">
           The full architecture <ArrowRight className="h-4 w-4" aria-hidden />
@@ -330,6 +339,7 @@ export function EarlyAccessSection() {
             <LeadForm compact />
           </div>
           <div className="space-y-5">
+            <ProgressCard />
             <ul className="space-y-3 text-sm text-navy-700">
               {['Guided setup on one line with the data you already have', 'Direct line to the founders', 'Launch pricing on Development, Production or Enterprise', 'No commitment — a request is not a subscription'].map((t) => (
                 <li key={t} className="reveal flex gap-2">
@@ -349,6 +359,48 @@ export function EarlyAccessSection() {
               </ol>
             </div>
           </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** Where the company is today: honest progress, ending with what comes next. */
+export function ProgressCard() {
+  return (
+    <div className="card reveal p-5">
+      <p className="eyebrow">Where Cultivane is today</p>
+      <ol className="mt-4 space-y-3">
+        {PROGRESS.map(([t, b, next]) => (
+          <li key={t} className="flex gap-3">
+            <span className={cx('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', next ? 'border-2 border-forest-600 bg-paper' : 'bg-forest-600')} aria-hidden />
+            <div>
+              <p className="text-sm font-semibold text-navy-900">
+                {t} {next && <span className="ml-1 rounded-full bg-lime-100 px-2 py-0.5 text-[11px] font-medium text-forest-800">Next</span>}
+              </p>
+              <p className="text-sm text-navy-600">{b}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <section id="contact" className="border-t border-line bg-paper-2/60 py-20 sm:py-24">
+      <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <SectionHeading eyebrow="Contact" title="Talk to the Cultivane team.">
+            <p>Questions about the product, the pilot programme, integrations or how process data is handled. Messages go directly to the founders.</p>
+          </SectionHeading>
+          <a href={`mailto:${site.email}`} className="reveal mt-6 inline-flex items-center gap-2 text-sm font-medium text-forest-700 hover:underline">
+            <Mail className="h-4 w-4" aria-hidden /> {site.email}
+          </a>
+        </div>
+        <div className="card reveal p-6 sm:p-8">
+          <ContactForm />
         </div>
       </Container>
     </section>
